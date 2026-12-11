@@ -1,0 +1,51 @@
+<Window x:Class="BikeShop.Views.OrderEditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Style="{StaticResource {x:Type Window}}"
+        Title="Магазин велосипедов — Заказ"
+        Icon="pack://application:,,,/Resources/icon.ico"
+        Width="620" Height="700" MinHeight="560"
+        WindowStartupLocation="CenterOwner">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="20">
+            <TextBlock x:Name="HeaderText" Style="{StaticResource HeaderTextStyle}" />
+
+            <StackPanel x:Name="IdPanel">
+                <TextBlock Text="Номер заказа" Style="{StaticResource LabelTextStyle}" />
+                <TextBox x:Name="IdTextBox" IsReadOnly="True" Background="#F0F0F0" />
+            </StackPanel>
+
+            <TextBlock Text="Артикулы товаров в заказе" Style="{StaticResource LabelTextStyle}" />
+            <ListBox x:Name="ItemsListBox" Height="110" DisplayMemberPath="DisplayText" />
+            <Grid Margin="0,6,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="70" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <ComboBox x:Name="ProductComboBox" Grid.Column="0" ToolTip="Выберите артикул товара" />
+                <TextBox x:Name="QuantityTextBox" Grid.Column="1" Text="1" Margin="6,0,0,0" ToolTip="Количество" />
+                <Button Grid.Column="2" Content="Добавить" Click="AddItemButton_Click" Margin="6,0,0,0" />
+                <Button Grid.Column="3" Content="Убрать" Click="RemoveItemButton_Click" Margin="0,0,0,0" />
+            </Grid>
+
+            <TextBlock Text="Статус заказа" Style="{StaticResource LabelTextStyle}" />
+            <ComboBox x:Name="StatusComboBox" DisplayMemberPath="Name" />
+
+            <TextBlock Text="Адрес пункта выдачи" Style="{StaticResource LabelTextStyle}" />
+            <ComboBox x:Name="PickupPointComboBox" DisplayMemberPath="Name" />
+
+            <TextBlock Text="Дата заказа" Style="{StaticResource LabelTextStyle}" />
+            <DatePicker x:Name="OrderDatePicker" />
+
+            <TextBlock Text="Дата выдачи (необязательно)" Style="{StaticResource LabelTextStyle}" />
+            <DatePicker x:Name="DeliveryDatePicker" />
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
+                <Button Content="Сохранить" Click="SaveButton_Click" IsDefault="True" />
+                <Button Content="Отмена" Click="CancelButton_Click" IsCancel="True" />
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+</Window>

@@ -1,0 +1,35 @@
+<Window x:Class="BikeShop.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Style="{StaticResource {x:Type Window}}"
+        Title="Магазин велосипедов — Вход"
+        Icon="pack://application:,,,/Resources/icon.ico"
+        Height="720" Width="1100" MinHeight="560" MinWidth="900"
+        WindowStartupLocation="CenterScreen">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- Шапка: логотип слева, ФИО пользователя справа вверху -->
+        <Border Grid.Row="0" Background="{StaticResource PanelBackgroundBrush}" Padding="12,8">
+            <DockPanel LastChildFill="True">
+                <StackPanel x:Name="UserPanel" DockPanel.Dock="Right" Orientation="Horizontal"
+                            VerticalAlignment="Center" Visibility="Collapsed">
+                    <TextBlock x:Name="UserNameText" VerticalAlignment="Center" FontWeight="SemiBold" Margin="0,0,8,0" />
+                    <Button x:Name="BackButton" Content="Назад" Click="BackButton_Click" />
+                    <Button x:Name="LogoutButton" Content="Выход" Click="LogoutButton_Click" />
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Image Source="pack://application:,,,/Resources/logo.png" Height="44" Width="44" />
+                    <TextBlock Text="Магазин велосипедов" Style="{StaticResource HeaderTextStyle}"
+                               VerticalAlignment="Center" Margin="10,0,0,0" />
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <Frame x:Name="MainFrame" Grid.Row="1" NavigationUIVisibility="Hidden" Navigated="MainFrame_Navigated" />
+    </Grid>
+</Window>

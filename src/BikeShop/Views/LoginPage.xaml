@@ -1,0 +1,23 @@
+<Page x:Class="BikeShop.Views.LoginPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Style="{StaticResource {x:Type Page}}"
+      Title="Магазин велосипедов — Вход">
+    <Grid>
+        <Border Width="380" VerticalAlignment="Center" HorizontalAlignment="Center"
+                BorderBrush="{StaticResource BorderBrushMain}" BorderThickness="1" CornerRadius="6" Padding="24">
+            <StackPanel>
+                <TextBlock Text="Вход в систему" Style="{StaticResource HeaderTextStyle}" HorizontalAlignment="Center" />
+
+                <TextBlock Text="Логин" Style="{StaticResource LabelTextStyle}" />
+                <TextBox x:Name="LoginTextBox" ToolTip="Введите логин учётной записи" />
+
+                <TextBlock Text="Пароль" Style="{StaticResource LabelTextStyle}" />
+                <PasswordBox x:Name="PasswordBox" ToolTip="Введите пароль" KeyDown="PasswordBox_KeyDown" />
+
+                <Button Content="Войти" Margin="0,18,0,4" Click="SignInButton_Click" IsDefault="True" />
+                <Button Content="Войти как гость" Margin="0,4,0,0" Click="GuestButton_Click" />
+            </StackPanel>
+        </Border>
+    </Grid>
+</Page>

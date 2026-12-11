@@ -1,0 +1,105 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+
+    <!-- =========================================================
+         Словарь стилей приложения «Продажа велосипедов».
+         Все цвета, шрифты и размеры заданы здесь один раз;
+         значения нужно сверить с руководством по стилю (Прил. 3).
+         ========================================================= -->
+
+    <!-- Цвета -->
+    <Color x:Key="MainBackgroundColor">#FFFFFF</Color>
+    <Color x:Key="PanelBackgroundColor">#EEF2F7</Color>
+    <Color x:Key="AccentColor">#3A6EA5</Color>
+    <Color x:Key="AccentHoverColor">#2C557F</Color>
+
+    <SolidColorBrush x:Key="MainBackgroundBrush" Color="{StaticResource MainBackgroundColor}" />
+    <SolidColorBrush x:Key="PanelBackgroundBrush" Color="{StaticResource PanelBackgroundColor}" />
+    <SolidColorBrush x:Key="AccentBrush" Color="{StaticResource AccentColor}" />
+    <SolidColorBrush x:Key="AccentHoverBrush" Color="{StaticResource AccentHoverColor}" />
+    <SolidColorBrush x:Key="AccentTextBrush" Color="White" />
+    <SolidColorBrush x:Key="BorderBrushMain" Color="#B0B7C3" />
+    <SolidColorBrush x:Key="OldPriceBrush" Color="Red" />
+    <SolidColorBrush x:Key="DangerBrush" Color="#B3261E" />
+
+    <!-- Шрифт и размеры -->
+    <FontFamily x:Key="MainFontFamily">Segoe UI</FontFamily>
+    <sys:Double x:Key="MainFontSize">14</sys:Double>
+    <sys:Double x:Key="HeaderFontSize">22</sys:Double>
+
+    <!-- Окна и страницы -->
+    <Style TargetType="Window">
+        <Setter Property="FontFamily" Value="{StaticResource MainFontFamily}" />
+        <Setter Property="FontSize" Value="{StaticResource MainFontSize}" />
+        <Setter Property="Background" Value="{StaticResource MainBackgroundBrush}" />
+    </Style>
+
+    <Style TargetType="Page">
+        <Setter Property="FontFamily" Value="{StaticResource MainFontFamily}" />
+        <Setter Property="FontSize" Value="{StaticResource MainFontSize}" />
+        <Setter Property="Background" Value="{StaticResource MainBackgroundBrush}" />
+    </Style>
+
+    <!-- Текст -->
+    <Style x:Key="HeaderTextStyle" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="{StaticResource HeaderFontSize}" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Foreground" Value="{StaticResource AccentBrush}" />
+    </Style>
+
+    <Style x:Key="LabelTextStyle" TargetType="TextBlock">
+        <Setter Property="Margin" Value="0,8,0,2" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+
+    <!-- Кнопки -->
+    <Style TargetType="Button">
+        <Setter Property="Background" Value="{StaticResource AccentBrush}" />
+        <Setter Property="Foreground" Value="{StaticResource AccentTextBrush}" />
+        <Setter Property="Padding" Value="14,6" />
+        <Setter Property="Margin" Value="4" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="ButtonBorder"
+                            Background="{TemplateBinding Background}"
+                            CornerRadius="4"
+                            Padding="{TemplateBinding Padding}">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="ButtonBorder" Property="Background" Value="{StaticResource AccentHoverBrush}" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="ButtonBorder" Property="Opacity" Value="0.5" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="DangerButtonStyle" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+        <Setter Property="Background" Value="{StaticResource DangerBrush}" />
+    </Style>
+
+    <!-- Поля ввода -->
+    <Style TargetType="TextBox">
+        <Setter Property="Padding" Value="4" />
+        <Setter Property="BorderBrush" Value="{StaticResource BorderBrushMain}" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+
+    <Style TargetType="PasswordBox">
+        <Setter Property="Padding" Value="4" />
+        <Setter Property="BorderBrush" Value="{StaticResource BorderBrushMain}" />
+    </Style>
+
+    <Style TargetType="ComboBox">
+        <Setter Property="Padding" Value="4" />
+    </Style>
+
+</ResourceDictionary>

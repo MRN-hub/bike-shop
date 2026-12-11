@@ -1,0 +1,50 @@
+digraph F {
+graph [rankdir=TB, nodesep=0.5, ranksep=0.42, fontname="DejaVu Sans", labelloc=t, label="Блок-схема 1. Запуск приложения, авторизация и основной цикл работы", fontsize=16, pad=0.3];
+node [fontname="DejaVu Sans", fontsize=11, margin="0.15,0.08"];
+edge [fontname="DejaVu Sans", fontsize=10];
+start [shape=box, style="rounded", label="Начало"];
+open [shape=box, label="Запуск приложения.\nОткрытие окна входа"];
+input [shape=parallelogram, label="Ввод логина и пароля\nлибо выбор «Войти как гость»"];
+isGuest [shape=diamond, label="Выбран вход\nгостем?"];
+guest [shape=box, label="Роль := «Гость»"];
+find [shape=box, label="Поиск пользователя\nпо логину и паролю"];
+db [shape=cylinder, label="БД\nBikeShopDb"];
+found [shape=diamond, label="Пользователь\nнайден?"];
+error [shape=parallelogram, label="Сообщение об ошибке:\nневерный логин или пароль"];
+role [shape=box, label="Роль := роль из БД.\nФИО — в правый верхний угол"];
+list [shape=plaintext, label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD WIDTH="10"></TD><TD>Вывод списка товаров<BR/>(блок-схема 2)</TD><TD WIDTH="10"></TD></TR></TABLE>>];
+action [shape=diamond, label="Действие\nпользователя?"];
+orders [shape=plaintext, label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD WIDTH="10"></TD><TD>Работа с заказами<BR/>(блок-схема 4)</TD><TD WIDTH="10"></TD></TR></TABLE>>];
+product [shape=plaintext, label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD WIDTH="10"></TD><TD>Добавление, изменение, удаление<BR/>товара (блок-схема 3)</TD><TD WIDTH="10"></TD></TR></TABLE>>];
+logout [shape=box, label="Сброс пользователя и роли"];
+end [shape=box, style="rounded", label="Конец"];
+aOut [shape=circle, label="А", width=0.4, fixedsize=true];
+aIn [shape=circle, label="А", width=0.4, fixedsize=true];
+bOut [shape=circle, label="Б", width=0.4, fixedsize=true];
+bIn [shape=circle, label="Б", width=0.4, fixedsize=true];
+{rank=same; find; db;}
+{rank=same; start; aIn;}
+{rank=same; list; bIn;}
+start -> open;
+open -> input;
+input -> isGuest;
+isGuest -> guest [label="Да"];
+isGuest -> find [label="Нет"];
+find -> db [style=dashed, arrowhead=none, dir=none];
+find -> found;
+found -> error [label="Нет"];
+error -> input [constraint=false];
+found -> role [label="Да"];
+guest -> list;
+role -> list;
+list -> action;
+action -> orders [label="«Заказы»\n(менеджер, админ.)"];
+action -> product [label="Товар\n(администратор)"];
+action -> logout [label="«Выход»"];
+action -> end [label="Закрытие окна"];
+orders -> bOut;
+product -> bOut;
+bIn -> list;
+logout -> aOut;
+aIn -> open;
+}

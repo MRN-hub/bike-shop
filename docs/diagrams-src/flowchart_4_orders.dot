@@ -1,0 +1,38 @@
+digraph F {
+graph [rankdir=TB, nodesep=0.5, ranksep=0.42, fontname="DejaVu Sans", labelloc=t, label="Блок-схема 4. Работа с заказами (менеджер, администратор)", fontsize=16, pad=0.3];
+node [fontname="DejaVu Sans", fontsize=11, margin="0.15,0.08"];
+edge [fontname="DejaVu Sans", fontsize=10];
+start [shape=box, style="rounded", label="Начало"];
+load [shape=box, label="Чтение заказов и их состава из БД"];
+db [shape=cylinder, label="БД\nBikeShopDb"];
+showList [shape=parallelogram, label="Вывод списка заказов:\nартикулы, статус, адрес пункта выдачи,\nдата заказа, дата выдачи"];
+isAdmin [shape=diamond, label="Роль —\nадминистратор?"];
+action [shape=diamond, label="Действие?"];
+form [shape=box, label="Открыть форму заказа\n(для изменения — загрузить поля)"];
+fill [shape=parallelogram, label="Ввод: артикулы и количество, статус,\nадрес пункта выдачи, даты"];
+valid [shape=diamond, label="Состав не пуст, списки выбраны,\nдата выдачи ≥ даты заказа?"];
+warn [shape=parallelogram, label="Сообщение об ошибке\nи способе исправления"];
+save [shape=box, label="INSERT или UPDATE\nзаказа и его состава"];
+confirm [shape=diamond, label="Подтвердить\nудаление заказа?"];
+delete [shape=box, label="DELETE заказа\n(состав удаляется каскадно)"];
+refresh [shape=box, label="Обновить список заказов"];
+end [shape=box, style="rounded", label="Конец (возврат кнопкой «Назад»)"];
+start -> load;
+load -> db [style=dashed, arrowhead=none, constraint=false];
+load -> showList;
+showList -> isAdmin;
+isAdmin -> end [label="Нет (только просмотр)"];
+isAdmin -> action [label="Да"];
+action -> form [label="Добавить /\nизменить"];
+action -> confirm [label="Удалить"];
+form -> fill;
+fill -> valid;
+valid -> warn [label="Нет"];
+warn -> fill [constraint=false];
+valid -> save [label="Да"];
+save -> refresh;
+confirm -> delete [label="Да"];
+confirm -> end [label="Нет"];
+delete -> refresh;
+refresh -> end;
+}
